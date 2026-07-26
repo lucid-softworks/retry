@@ -8,7 +8,7 @@ import { retry } from "@lucid-softworks/retry";
 const response = await retry((attempt) => fetch(`/health?attempt=${attempt}`), {
   attempts: 4,
   delayMs: 250,
-  shouldRetry: (error) => isTemporary(error),
+  shouldRetry: (error) => error instanceof TypeError,
 });
 ```
 
